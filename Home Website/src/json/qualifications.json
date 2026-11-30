@@ -1,0 +1,73 @@
+{
+    "main": "main",
+    "branches": [
+        {
+            "institution": "Example High School",
+            "color": "#22c55e",
+            "start": "2018-09",
+            "merged": "2020-07",
+            "commits": [
+                {
+                    "date": "2020-06",
+                    "qualification": "GCSE Computer Science",
+                    "description": "Placeholder entry: replace with your real grade and details.",
+                    "link": ""
+                },
+                {
+                    "date": "2020-06-20",
+                    "qualification": "GCSE Mathematics",
+                    "description": "Placeholder entry: replace with your real grade and details.",
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "institution": "Example Sixth Form College",
+            "color": "#3b82f6",
+            "start": "2020-09",
+            "merged": "2022-07",
+            "commits": [
+                {
+                    "date": "2021-06",
+                    "qualification": "AS Level Physics",
+                    "description": "Placeholder entry: replace with your real grade and details.",
+                    "link": ""
+                },
+                {
+                    "date": "2022-06",
+                    "qualification": "A Level Computer Science",
+                    "description": "Placeholder entry: replace with your real grade and details.",
+                    "link": "https://example.com"
+                }
+            ]
+        },
+        {
+            "institution": "Example Online Academy",
+            "color": "#f59e0b",
+            "start": "2021-03",
+            "merged": "2021-11",
+            "commits": [
+                {
+                    "date": "2021-10",
+                    "qualification": "Networking Fundamentals Certificate",
+                    "description": "Placeholder entry: an overlapping branch, to show two institutions at once.",
+                    "link": ""
+                }
+            ]
+        },
+        {
+            "institution": "Example University",
+            "color": "#ec4899",
+            "start": "2022-09",
+            "merged": "",
+            "commits": [
+                {
+                    "date": "2024-06",
+                    "qualification": "Year 2 completed",
+                    "description": "Placeholder entry: an unmerged branch, for something still in progress.",
+                    "link": ""
+                }
+            ]
+        }
+    ]
+}
