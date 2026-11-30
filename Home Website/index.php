@@ -89,7 +89,13 @@
                     </div>
                 </section>
                 <section id="qualifications" class="segment">
-    hello
+                    <div>
+                        <h3>Qualifications</h3>
+                        <div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                    </div>
                 </section>
                 <section id="services" class="segment">
                     <div>
@@ -123,7 +129,7 @@
 
 <!-- 
 TODO: 
-- create a home section
+- create a home section (Done i think)
 - create a contact section that lists methods to contact (and think of a way to contact the host pc directly)
 - create a qualification section listing my qualifications
 - add other sections that may be nice to have
