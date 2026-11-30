@@ -9,6 +9,7 @@
         <script defer src="./src/js/screen-saver.js"></script>
         <script defer src="./src/js/encrypted.js"></script>
         <script defer src="./src/js/slider.js"></script>
+        <script defer src="./src/js/qualifications.js"></script>
         <script defer src="./src/js/un-helper-bot.js"></script>
         <script defer src="./src/js/foot.js"></script>
         <title id="title">Veilguard</title>
@@ -89,12 +90,18 @@
                     </div>
                 </section>
                 <section id="qualifications" class="segment">
-                    <div>
-                        <h3>Qualifications</h3>
-                        <div>
-                            <div></div>
-                            <div></div>
-                        </div>
+                    <div style="padding:2.5vh;">
+                        <h2 style="padding-bottom:2vh;">Qualifications</h2>
+                        <?php
+                        // Re-encoded (not echoed raw) so the JSON is validated and
+                        // can't break out of the <script> tag.
+                        $qualificationsJsonFile = __DIR__ . "/src/json/qualifications.json";
+                        $qualifications = json_decode(file_get_contents($qualificationsJsonFile), true);
+                        ?>
+                        <script type="application/json" id="qualifications-data"><?=
+                            json_encode($qualifications, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE)
+                        ?></script>
+                        <div class="qg" data-qualifications-graph data-source="qualifications-data"></div>
                     </div>
                 </section>
                 <section id="services" class="segment">
