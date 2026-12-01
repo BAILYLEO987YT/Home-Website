@@ -125,9 +125,9 @@ const responses = [
 ];
 const toggle  = document.querySelector('.un-helper > button.toggle');
 const wrapper = document.querySelector('.un-helper .wrapper');
-const form    = wrapper.querySelector('form');
-const input   = form.querySelector('input');
-const log     = wrapper.querySelector('.log');
+const form = wrapper.querySelector('form');
+const input = form.querySelector('input');
+const log = wrapper.querySelector('.log');
 
 toggle.addEventListener('click', () => {
     wrapper.classList.toggle('open');

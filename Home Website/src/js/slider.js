@@ -8,42 +8,38 @@
         right: stage.querySelector('[data-panel="right"]')
     };
 
-    const COMMIT_RATIO    = 0.35;  // how far you must drag before it sticks
-    const REST_RATIO      = 0.60;  // where the logo parks once committed
-    const REVEAL_RATIO    = 0.60;  // how far before a panel is fully visible
-    const SLIDE_PX        = 18;    // how far a panel slides in from the edge
+    const COMMIT_RATIO    = 0.35;
+    const REST_RATIO      = 0.60;
+    const REVEAL_RATIO    = 0.60;
+    const SLIDE_PX        = 18;
 
-    let maxTravel = 200;   // furthest the logo may travel from centre, in px
-    let rest      = 0;     // committed offset
-    let offset    = 0;     // offset currently painted
+    let maxTravel = 200;
+    let rest      = 0;
+    let offset    = 0;
     let startX    = 0;
     let startOffset = 0;
     let dragging  = false;
     let moved     = false;
     let pointerId = null;
 
-    /* ---------- geometry ---------- */
 
     function measure() {
         const stageW = stage.clientWidth;
         const logoW  = logo.offsetWidth || 120;
-        // keeps the logo inside the stage with a 16px gutter
         maxTravel = Math.max(70, (stageW - logoW) / 2 - 16);
     }
 
     const clampOffset = v => Math.max(-maxTravel, Math.min(maxTravel, v));
 
-    /* ---------- painting ---------- */
 
     function paint(value) {
         offset = value;
         logo.style.transform = `translateX(${value.toFixed(2)}px)`;
 
-        // 0 → 1 progress, reaches 1 at REVEAL_RATIO of the maximum travel
         const p = Math.min(1, Math.abs(value) / (maxTravel * REVEAL_RATIO));
 
-        const leftP  = value > 0 ? p : 0;   // drag right → left panel
-        const rightP = value < 0 ? p : 0;   // drag left  → right panel
+        const leftP  = value > 0 ? p : 0;
+        const rightP = value < 0 ? p : 0;
 
         panels.left.style.opacity   = leftP.toFixed(3);
         panels.left.style.transform = `translateX(${(-SLIDE_PX * (1 - leftP)).toFixed(2)}px)`;
@@ -52,10 +48,9 @@
         panels.right.style.transform = `translateX(${(SLIDE_PX * (1 - rightP)).toFixed(2)}px)`;
     }
 
-    /* ---------- pointer handlers ---------- */
 
     function onDown(e) {
-        if (e.button !== undefined && e.button !== 0) return; // left / primary only
+        if (e.button !== undefined && e.button !== 0) return;
         dragging    = true;
         moved       = false;
         pointerId   = e.pointerId;
@@ -82,7 +77,7 @@
         stage.classList.remove('is-dragging');
         logo.classList.remove('is-grabbed');
 
-        if (!moved) {                 // plain click / tap → snap shut
+        if (!moved) {
         rest = 0;
         } else {
         const threshold = maxTravel * COMMIT_RATIO;
@@ -91,7 +86,7 @@
         else                          rest = 0;
         }
 
-        void logo.offsetWidth;        // force reflow so the transition re-engages
+        void logo.offsetWidth;
         paint(rest);
     }
 
@@ -99,8 +94,6 @@
     logo.addEventListener('pointermove',   onMove);
     logo.addEventListener('pointerup',     onUp);
     logo.addEventListener('pointercancel', onUp);
-
-    /* ---------- keyboard ---------- */
 
     logo.addEventListener('keydown', e => {
         const step = maxTravel * REST_RATIO;
@@ -116,8 +109,6 @@
         paint(rest);
     });
 
-    /* ---------- resize ---------- */
-
     let resizeTimer;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -128,8 +119,6 @@
         paint(rest);
         }, 120);
     });
-
-    /* ---------- boot ---------- */
 
     measure();
     paint(0);

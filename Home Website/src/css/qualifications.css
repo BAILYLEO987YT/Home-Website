@@ -1,0 +1,267 @@
+.qg {
+    position: relative;
+    width: min(100%, 75vw);
+    margin: 0 auto;
+}
+.qg-empty {
+    color: var(--card-muted);
+}
+.qg-frame {
+    display: flex;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.qg-labels {
+    flex: 0 0 auto;
+    width: 190px;
+    border-right: 1px solid var(--card-border);
+}
+.qg-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--card-text);
+    border-bottom: 1px solid var(--card-border);
+}
+.qg-label--head {
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--card-muted);
+}
+.qg-label--main {
+    font-weight: 700;
+}
+.qg-label--branch {
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.qg-label--branch:hover,
+.qg-label--branch:focus-visible {
+    background: var(--accent-soft);
+    outline: none;
+}
+.qg-label--branch.is-active {
+    background: var(--accent-soft);
+    font-weight: 700;
+}
+.qg-label--branch.is-dim {
+    opacity: 0.45;
+}
+.qg-label-text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: inherit;
+}
+.qg-swatch {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.qg-scroll {
+    flex: 1 1 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+.qg-svg {
+    display: block;
+}
+.qg-row {
+    fill: transparent;
+}
+.qg-row--alt {
+    fill: var(--accent-soft);
+    opacity: 0.5;
+}
+.qg-ruler,
+.qg-grid {
+    stroke: var(--card-border);
+    stroke-width: 1;
+}
+.qg-year {
+    fill: var(--card-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+.qg-main {
+    stroke: var(--card-text);
+    stroke-width: 2;
+}
+.qg-now {
+    fill: var(--card-bg);
+    stroke: var(--card-text);
+    stroke-width: 2;
+}
+.qg-branch {
+    fill: none;
+    stroke-width: 2;
+    transition: opacity 0.15s ease;
+}
+.qg-fork {
+    transition: opacity 0.15s ease;
+}
+.qg-node {
+    cursor: pointer;
+    outline: none;
+    transition: opacity 0.15s ease;
+}
+.qg-hit {
+    fill: transparent;
+}
+.qg-dot,
+.qg-merge,
+.qg-open {
+    stroke-width: 2;
+    transition: r 0.15s ease, stroke-width 0.15s ease;
+}
+.qg-dot {
+    stroke: var(--card-bg);
+}
+.qg-merge {
+    fill: var(--card-text);
+}
+.qg-open {
+    fill: var(--card-bg);
+    stroke-dasharray: 3 2;
+}
+.qg-node:hover .qg-dot,
+.qg-node:hover .qg-merge,
+.qg-node:hover .qg-open,
+.qg-node:focus-visible .qg-dot,
+.qg-node:focus-visible .qg-merge,
+.qg-node:focus-visible .qg-open {
+    r: 8;
+}
+.qg-node.is-selected .qg-dot,
+.qg-node.is-selected .qg-merge,
+.qg-node.is-selected .qg-open {
+    r: 8;
+    stroke: var(--card-text);
+    stroke-width: 3;
+}
+.qg-node:focus-visible .qg-hit {
+    stroke: var(--accent);
+    stroke-width: 2;
+}
+.qg-branch.is-dim,
+.qg-fork.is-dim,
+.qg-node.is-dim {
+    opacity: 0.15;
+}
+.qg-tooltip {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    max-width: 260px;
+    padding: 0.45rem 0.65rem;
+    background: var(--card-text);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.45);
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+}
+.qg-tooltip[hidden] {
+    display: none;
+}
+.qg-tooltip-title,
+.qg-tooltip-sub {
+    color: var(--card-bg);
+    font-size: 0.8rem;
+}
+.qg-tooltip-sub {
+    opacity: 0.75;
+}
+.qg-panel {
+    margin-top: 1rem;
+    min-height: 7rem;
+}
+.qg-panel-hint {
+    color: var(--card-muted);
+    font-size: 0.9rem;
+}
+.qg-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--qg-branch, var(--accent));
+    border-radius: var(--radius);
+}
+.qg-card-title {
+    font-size: 1.05rem;
+    color: var(--card-text);
+}
+.qg-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--card-muted);
+}
+.qg-card-meta * {
+    color: inherit;
+}
+.qg-card-institution {
+    font-weight: 600;
+}
+.qg-card-desc {
+    font-size: 0.925rem;
+    line-height: 1.55;
+    color: var(--card-muted);
+}
+.qg-card-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--card-muted);
+    font-size: 0.9rem;
+}
+.qg-card-list span {
+    color: var(--card-muted);
+}
+.qg-card-jump {
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: inherit;
+    color: var(--accent);
+    cursor: pointer;
+}
+.qg-card-jump:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+    .qg-labels {
+        width: 110px;
+    }
+    .qg-label {
+        padding: 0 0.5rem;
+        font-size: 0.75rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .qg-branch,
+    .qg-fork,
+    .qg-node,
+    .qg-dot,
+    .qg-merge,
+    .qg-open {
+        transition: none;
+    }
+}

@@ -1,6 +1,3 @@
-/* ------------------------------------------------------------------ */
-/* helpers                                                            */
-/* ------------------------------------------------------------------ */
 const pick = arr => arr[(Math.random() * arr.length) | 0];
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+-<>/\\';
@@ -8,18 +5,16 @@ const randGlyph = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** One <span class="char"> per character, remembering the real character. */
 function buildChars(text) {
     return [...text].map(ch => {
         const span = document.createElement('span');
         span.className = 'char';
-        span.textContent = ch === ' ' ? '\u00A0' : ch;   // keep space width
+        span.textContent = ch === ' ' ? '\u00A0' : ch;
         span.dataset.char = ch;
         return span;
     });
 }
 
-/** Wrap the spans in an aria-hidden layer and return it. */
 function wrapLayer(spans) {
     const layer = document.createElement('span');
     layer.className = 'label';
@@ -28,9 +23,6 @@ function wrapLayer(spans) {
     return layer;
 }
 
-/* ================================================================== */
-/* 2. DECODE — glyphs cycle, then lock in one letter at a time        */
-/* ================================================================== */
 function decodeEffect(btn, text, { persist = false } = {}) {
     const spans = buildChars(text);
     const layer = wrapLayer(spans);
@@ -87,13 +79,13 @@ function decodeEffect(btn, text, { persist = false } = {}) {
         raf = requestAnimationFrame(frame);
         } else {
         raf = null;
-        isDecrypted = true;               // ← reveal complete
+        isDecrypted = true;
         }
     }
 
     function startDecoding() {
-        if (raf) return;                    // already running, don't restart
-        if (isDecrypted) return;            // already finished, stay finished
+        if (raf) return;
+        if (isDecrypted) return;
         resetLocks();
         scrambleAll();
         startedAt = performance.now();
@@ -102,7 +94,7 @@ function decodeEffect(btn, text, { persist = false } = {}) {
     }
 
     function reset() {
-        if (persist) return;                // persist → let the animation finish
+        if (persist) return;
         cancelAnimationFrame(raf);
         raf = null;
         isDecrypted = false;
@@ -117,17 +109,13 @@ function decodeEffect(btn, text, { persist = false } = {}) {
     btn.addEventListener('blur', reset);
 }
 
-/* ================================================================== */
-/* wire it up                                                         */
-/* ================================================================== */
 const EFFECTS = {
     decode:  decodeEffect,
 };
 const EFFECT_LIST = Object.values(EFFECTS);
 
-const DEFAULT_PERSIST = false;   // ← flip to true if you'd rather persist by default
+const DEFAULT_PERSIST = false;
 
-/** data-persist (bare) → true, data-persist="false" → false, absent → DEFAULT_PERSIST */
 function resolvePersist(btn) {
     const raw = btn.dataset.persist;
     if (raw === undefined) return DEFAULT_PERSIST;
