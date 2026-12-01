@@ -1,0 +1,97 @@
+.header {
+    position: sticky;
+    top: calc(-1 * 125px);
+    box-shadow: 0 5px 5px rgba(0,0,0,0.25);
+    z-index: 100;
+}
+.header-bottom,
+.header-top {
+    background-color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+}
+.header-top {
+    justify-content: space-between;
+}
+.header-bottom {
+    justify-content: center;
+}
+.header-bottom nav button {
+    min-width: 200px;
+    background-color: transparent;
+    border: none;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    text-align: center;
+    align-items: inherit;
+    transition: filter ease 0.25s, transform ease 0.25s;
+    color: #EBEBEB;
+    font-weight: bold;
+    font-size:large;
+}
+.header-bottom nav button:hover {
+    transform: translatey(-5px);
+    filter: brightness(0.5);
+}
+.header-bottom nav button:active {
+    transform: translatey(-3px);
+    filter: brightness(0.25);
+}
+.logo {
+    display: flex;
+    background-color: transparent;
+    border:none;
+}
+.logo img {
+    border-radius: 5%;
+    max-width: 125px;
+    width: 100%;
+}
+.search-bar {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+.search-bar form button {
+    border: none; 
+    border-radius: 40px; 
+    padding-left:10px; 
+    padding-right:10px;
+    background: none; 
+    cursor: pointer; 
+    margin-left: 5px;
+    transition: background-color ease 0.25s;
+}
+.search-bar form button:hover {
+    background-color: #808080;
+}
+.search-bar form button:active {
+    background-color: #A9A9A9;
+}
+.search-bar form label {
+    color: #EBEBEB;
+    margin-right: 4px;
+}
+.search-bar form input {
+    background-color: transparent; 
+    border: none; 
+    border-radius: 40px; 
+    width: 200px; 
+    padding: 5px 15px;
+    font-family: Arial, sans-serif;
+    color: #EBEBEB;
+}
+.search-bar form {
+    display: flex; 
+    align-items: center;
+    padding: 8px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    border-radius: 40px;
+    border: 1px solid #EBEBEB;
+    background-color: rgba(0,0,0,0.25);
+    color: #EBEBEB;
+    input:focus {
+        outline: none;
+        border: none;
+    }
+}

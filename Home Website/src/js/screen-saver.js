@@ -1,15 +1,13 @@
-/* --- bouncing logo screensaver --- */
 (function () {
     'use strict';
 
-    /* ===== knobs ===== */
     const IDLE_MS     = 15 * 60 * 1000;
-    const SPEED       = 280;            // px per second
+    const SPEED       = 280;
     const LOGO_SRC    = './src/images/VeilGuard-Shield.png';
     const MAX_LOGO_H  = 160;
     const MAX_LOGO_W  = 320;
     const HUE_STEP    = 33;
-    /* ================= */
+
 
     const canvas = document.getElementById('screensaver');
     if (!canvas) return;
@@ -32,7 +30,6 @@
     let x = 0, y = 0;
     let vx = 1, vy = 1;
 
-    /* ---------- canvas sizing ---------- */
     function resizeCanvas() {
         const vw = innerWidth, vh = innerHeight;
         const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -55,7 +52,6 @@
         y = Math.min(y, Math.max(0, innerHeight - h));
     }
 
-    /* ---------- start / stop ---------- */
     function start() {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         if (active || document.hidden) return;
@@ -92,7 +88,6 @@
         canvas.classList.remove('is-visible');
     }
 
-    /* ---------- animation ---------- */
     function tick(t) {
         if (!active) return;
 
@@ -132,7 +127,6 @@
         }
     }
 
-    /* ---------- idle detection ---------- */
     let idleTimer = 0;
     let lastReset = 0;
 

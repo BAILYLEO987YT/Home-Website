@@ -9,9 +9,6 @@ function initNavigation() {
     });
 }
 
-/* ================================================================== */
-/* project filtering (tags + search bar)                               */
-/* ================================================================== */
 function initProjectFilter() {
     const section  = document.getElementById('projects');
     const grid     = document.getElementById('projects-grid');
@@ -26,7 +23,6 @@ function initProjectFilter() {
 
     const norm = s => (s || '').trim().toLowerCase();
 
-    // Read every project card once and keep the searchable bits alongside it.
     const projects = Array.from(grid.querySelectorAll('.project')).map(card => ({
         card,
         tags:  Array.from(card.querySelectorAll('.tag[data-tag]')).map(t => norm(t.dataset.tag)),
@@ -34,17 +30,14 @@ function initProjectFilter() {
         desc:  norm(card.querySelector('.project-desc')?.textContent),
     }));
 
-    // Every distinct tag on the site: lower-cased → spelling as written in projects.json,
-    // so searching "rust" can show the label as "Rust".
     const allTags = new Map();
     grid.querySelectorAll('.tag[data-tag]').forEach(t => {
         const key = norm(t.dataset.tag);
         if (!allTags.has(key)) allTags.set(key, t.dataset.tag.trim());
     });
 
-    let activeTag = null;   // lower-cased tag currently filtered on, or null
+    let activeTag = null;
 
-    /** Show only the cards for which keep(project) is true. */
     function applyFilter(keep, labelText) {
         let shown = 0;
         projects.forEach(p => {
@@ -53,7 +46,6 @@ function initProjectFilter() {
             if (visible) shown++;
         });
 
-        // highlight the active tag everywhere it appears (including Featured)
         document.querySelectorAll('.tag[data-tag]').forEach(t => {
             t.classList.toggle('is-active', activeTag !== null && norm(t.dataset.tag) === activeTag);
         });
@@ -90,16 +82,13 @@ function initProjectFilter() {
         section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    /* ---------- clickable tags ---------- */
-    // One listener on the document catches clicks on any tag, including the
-    // Featured Project's tags on the home section.
     document.addEventListener('click', e => {
         const tagBtn = e.target.closest('.tag[data-tag]');
         if (!tagBtn) return;
 
         const tag = tagBtn.dataset.tag;
         if (activeTag === norm(tag)) {
-            clearFilter();              // clicking the active tag again turns it off
+            clearFilter();
         } else {
             filterByTag(tag);
             if (input) input.value = tag;
@@ -112,22 +101,20 @@ function initProjectFilter() {
         if (input) input.value = '';
     });
 
-    /* ---------- search bar ---------- */
     form?.addEventListener('submit', e => {
-        e.preventDefault();             // stop the browser reloading the page
+        e.preventDefault();
 
         const query = input.value;
         if (norm(query) === '') {
             clearFilter();
         } else if (allTags.has(norm(query))) {
-            filterByTag(allTags.get(norm(query)));  // exact tag name → same as clicking the tag
+            filterByTag(allTags.get(norm(query)));
         } else {
-            filterByText(query);        // otherwise match title / description / tags
+            filterByText(query);
         }
         goToProjects();
     });
 
-    // Esc in the search box clears it and the filter
     input?.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
             input.value = '';

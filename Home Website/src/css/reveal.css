@@ -1,0 +1,116 @@
+.reveal {
+    background: var(--reveal-bg);
+    color: var(--reveal-fg);
+    padding: clamp(3rem, 9vw, 6rem) clamp(1rem, 4vw, 2rem);
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.reveal-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 4vw, 3.5rem);
+    max-width: 1080px;
+    margin: 0 auto;
+    min-height: clamp(220px, 26vw, 300px);
+    user-select: none;
+    -webkit-user-select: none;
+    padding-left:2vw;
+    padding-right:2vw;
+}
+.reveal-panel {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 50vw;
+    opacity: 0;
+    transition: opacity .4s ease, transform .5s var(--ease-out);
+    will-change: opacity, transform;
+}
+.reveal-panel--left  { 
+    text-align: right; 
+}
+.reveal-panel--right { 
+    text-align: left; 
+}
+.reveal-panel__title {
+    margin: 0 0 .5rem;
+    font-size: .78rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--reveal-muted);
+}
+.reveal-panel p {
+    margin: 0;
+    font-size: clamp(.9rem, 1.5vw, 1.05rem);
+    line-height: 1.65;
+    color: var(--reveal-muted);
+}
+.reveal-center {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+}
+.reveal-logo {
+    cursor: grab;
+    touch-action: pan-y;
+    border-radius: var(--radius);
+    outline: none;
+    transition: transform .55s var(--ease-out);
+    will-change: transform;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    z-index: 2;
+}
+.reveal-logo.is-grabbed {
+    cursor: grabbing;
+}
+.reveal-logo:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255,255,255,.45);
+}
+.reveal-logo img {
+    display: block; pointer-events: none;
+}
+.reveal-hint {
+    margin: 0;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--reveal-muted);
+    opacity: .5;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity .5s ease;
+}
+.reveal-stage.has-interacted .reveal-hint {
+    opacity: 0;
+}
+.reveal-stage.is-dragging .reveal-logo,
+.reveal-stage.is-dragging .reveal-panel {
+    transition: none;
+}
+@media (max-width: 720px) {
+    .reveal-stage {
+        flex-direction: column;
+        justify-content: flex-start;
+        min-height: 400px;
+    }
+    .reveal-center {
+        margin-top: .5rem;
+    }
+    .reveal-panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        max-width: none;
+        text-align: center;
+        pointer-events: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal-logo,
+    .reveal-panel { transition-duration: .01ms; }
+}

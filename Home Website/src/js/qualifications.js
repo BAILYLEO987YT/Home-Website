@@ -1,29 +1,15 @@
-/* ================================================================== */
-/* qualifications graph                                                */
-/*                                                                     */
-/* Draws src/json/qualifications.json (embedded into the page by PHP)  */
-/* as a horizontal git-style network graph:                            */
-/*   - "main" is the top lane                                          */
-/*   - each institution is a branch that forks off main at `start`     */
-/*   - each qualification is a commit on that branch, placed by date   */
-/*   - the branch merges back into main at `merged` (empty = ongoing)  */
-/* ================================================================== */
 (function () {
-    const PX_PER_MONTH = 22;   // horizontal scale
-    const LANE_H       = 44;   // height of each lane row
-    const RULER_H      = 34;   // height of the year ruler
-    const PAD_MONTHS   = 3;    // empty space before the first / after the last event
-    const CORNER       = 10;   // radius of the fork / merge bends
-    const NODE_R       = 6;    // commit dot radius
-    const HIT_R        = 13;   // invisible, larger target so dots are easy to hover/tap
+    const PX_PER_MONTH = 22;
+    const LANE_H       = 44;
+    const RULER_H      = 34;
+    const PAD_MONTHS   = 3;
+    const CORNER       = 10;
+    const NODE_R       = 6;
+    const HIT_R        = 13;
     const PALETTE = ['#3b82f6', '#22c55e', '#f59e0b', '#ec4899', '#14b8a6', '#a855f7', '#ef4444'];
     const MONTHS  = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const SVG_NS  = 'http://www.w3.org/2000/svg';
 
-    /* ---------- dates ---------- */
-
-    // Accepts "YYYY", "YYYY-MM" or "YYYY-MM-DD". Returns null for anything else.
-    // `t` is the position on the time axis, measured in months.
     function parseDate(str) {
         const m = /^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/.exec(String(str ?? '').trim());
         if (!m) return null;
@@ -51,8 +37,6 @@
         return s;
     }
 
-    // Only allow real web links, so a typo or a "javascript:" URL in the JSON
-    // can't turn into something clickable and harmful.
     function safeUrl(u) {
         if (typeof u !== 'string' || u.trim() === '') return null;
         try {
@@ -66,8 +50,6 @@
     function safeColor(c, fallback) {
         return typeof c === 'string' && CSS.supports('color', c) ? c : fallback;
     }
-
-    /* ---------- data ---------- */
 
     function normalise(data, now) {
         const branches = [];
@@ -99,8 +81,6 @@
             });
             commits.sort((a, b2) => a.date.t - b2.date.t);
 
-            // Keep every commit on the drawn branch line, even if its date
-            // falls a little outside start/merged.
             let startT = start.t;
             let endT   = merged ? merged.t : now.t;
             commits.forEach(c => {
@@ -119,7 +99,7 @@
 
         branches.sort((a, b) => a.startT - b.startT);
         branches.forEach((b, i) => {
-            b.lane  = i + 1;   // lane 0 is main
+            b.lane  = i + 1;
             b.color = safeColor(b.colorRaw, PALETTE[i % PALETTE.length]);
         });
 
@@ -128,8 +108,6 @@
             branches,
         };
     }
-
-    /* ---------- svg helpers ---------- */
 
     function svg(tag, attrs, parent) {
         const el = document.createElementNS(SVG_NS, tag);
@@ -145,8 +123,6 @@
         if (parent) parent.appendChild(el);
         return el;
     }
-
-    /* ---------- build ---------- */
 
     function initQualificationGraph(root) {
         const source = document.getElementById(root.dataset.source || '');
@@ -168,7 +144,6 @@
             return;
         }
 
-        // time range: first event → today (main runs up to now), plus padding
         const tMin = Math.floor(Math.min(...branches.map(b => b.startT)) - PAD_MONTHS);
         const tMax = Math.ceil(Math.max(now.t, ...branches.map(b => b.endT)) + PAD_MONTHS);
 
@@ -178,7 +153,6 @@
         const height = RULER_H + (branches.length + 1) * LANE_H;
         const yMain  = y(0);
 
-        /* layout: [ labels | scrollable svg ]  then the details panel */
         const frame    = html('div', 'qg-frame', null, root);
         const labels   = html('div', 'qg-labels', null, frame);
         const scroller = html('div', 'qg-scroll', null, frame);
@@ -207,7 +181,6 @@
         const gMain  = svg('g', {}, graph);
         const gNodes = svg('g', {}, graph);
 
-        /* lane stripes */
         for (let lane = 0; lane <= branches.length; lane++) {
             svg('rect', {
                 class: lane % 2 ? 'qg-row qg-row--alt' : 'qg-row',
@@ -215,7 +188,6 @@
             }, gRows);
         }
 
-        /* year ruler + grid */
         svg('line', { class: 'qg-ruler', x1: 0, x2: width, y1: RULER_H, y2: RULER_H }, gGrid);
         for (let year = Math.ceil(tMin / 12); year * 12 <= tMax; year++) {
             const gx = x(year * 12);
@@ -223,10 +195,9 @@
             svg('text', { class: 'qg-year', x: gx + 5, y: RULER_H - 12 }, gGrid).textContent = year;
         }
 
-        /* main line, up to today */
         svg('line', { class: 'qg-main', x1: 0, x2: x(now.t), y1: yMain, y2: yMain }, gMain);
 
-        const items = [];   // every interactive node: { el, dot, kind, branch, commit }
+        const items = [];
 
         function addNode(parent, cx, cy, item, label) {
             const g = svg('g', {
@@ -249,7 +220,6 @@
             const yl = y(b.lane);
             const r  = Math.max(0, Math.min(CORNER, (x1 - x0) / 2, yl - yMain));
 
-            // fork down from main, run along the lane, and (if merged) bend back up into main
             let d = `M${x0} ${yMain} V${yl - r} Q${x0} ${yl} ${x0 + r} ${yl} H${b.merged ? x1 - r : x1}`;
             if (b.merged) d += ` Q${x1} ${yl} ${x1} ${yl - r} V${yMain}`;
             svg('path', {
@@ -257,12 +227,10 @@
                 d, stroke: b.color, 'data-lane': b.lane,
             }, gLines);
 
-            // fork point on main
             svg('circle', {
                 class: 'qg-fork', cx: x0, cy: yMain, r: 3.5, fill: b.color, 'data-lane': b.lane,
             }, gMain);
 
-            // merge point on main, or "in progress" ring at the open end
             if (b.merged) {
                 const g = addNode(gNodes, x1, yMain, { kind: 'merge', branch: b },
                     `${b.institution}: merged ${formatDate(b.merged)}`);
@@ -273,7 +241,6 @@
                 svg('circle', { class: 'qg-open', cx: x1, cy: yl, r: NODE_R, stroke: b.color }, g);
             }
 
-            // one dot per qualification
             b.commits.forEach(c => {
                 const cx = x(c.date.t);
                 const g = addNode(gNodes, cx, yl, { kind: 'commit', branch: b, commit: c },
@@ -281,7 +248,6 @@
                 svg('circle', { class: 'qg-dot', cx, cy: yl, r: NODE_R, fill: b.color }, g);
             });
 
-            // label row: click to highlight this branch
             const btn = html('button', 'qg-label qg-label--branch', null, labels);
             btn.type = 'button';
             btn.style.height = `${LANE_H}px`;
@@ -293,10 +259,7 @@
             btn.addEventListener('click', () => focusBranch(b.lane));
         });
 
-        // "now" marker at the end of main
         svg('circle', { class: 'qg-now', cx: x(now.t), cy: yMain, r: 4 }, gMain);
-
-        /* ---------- branch highlighting ---------- */
 
         let focusedLane = null;
         function focusBranch(lane) {
@@ -311,15 +274,13 @@
             });
         }
 
-        /* ---------- tooltip ---------- */
-
         function summary(item) {
             const b = item.branch;
             if (item.kind === 'commit') {
                 return [item.commit.qualification || 'Qualification', `${b.institution} · ${formatDate(item.commit.date)}`];
             }
             if (item.kind === 'merge') {
-                return [`Merged ${b.institution}`, `${formatDate(b.start)} – ${formatDate(b.merged)}`];
+                return [`Merged ${b.institution}`, `${formatDate(b.start)} - ${formatDate(b.merged)}`];
             }
             return [`${b.institution}`, `In progress since ${formatDate(b.start)}`];
         }
@@ -336,7 +297,6 @@
             const cx = dotBox.left + dotBox.width / 2 - rootBox.left;
             const top = dotBox.top - rootBox.top - 8;
 
-            // keep the tooltip inside the section horizontally
             const half = tooltip.offsetWidth / 2;
             const left = Math.min(Math.max(cx, half + 4), rootBox.width - half - 4);
             tooltip.style.left = `${left}px`;
@@ -346,8 +306,6 @@
         function hideTooltip() {
             tooltip.hidden = true;
         }
-
-        /* ---------- details panel ---------- */
 
         let selected = null;
 
@@ -380,8 +338,8 @@
                 html('h3', 'qg-card-title', b.institution, card);
                 html('p', 'qg-card-meta',
                     selected.kind === 'merge'
-                        ? `${formatDate(b.start)} – ${formatDate(b.merged)}`
-                        : `${formatDate(b.start)} – present`,
+                        ? `${formatDate(b.start)} - ${formatDate(b.merged)}`
+                        : `${formatDate(b.start)} - present`,
                     card);
                 if (b.commits.length) {
                     const list = html('ul', 'qg-card-list', null, card);
@@ -418,7 +376,7 @@
             item.el.addEventListener('click', () => select(item));
             item.el.addEventListener('keydown', e => {
                 if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();   // stop Space scrolling the page
+                    e.preventDefault();
                     select(item);
                 }
             });
@@ -432,7 +390,6 @@
 
         renderPanel();
 
-        // start scrolled to the most recent end, like GitHub's network graph
         scroller.scrollLeft = scroller.scrollWidth;
     }
 

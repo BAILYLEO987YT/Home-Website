@@ -2,8 +2,16 @@
 <html>
     <!-- if your reading this, you just lost the game >:3 -->
     <head>
-        <link rel="stylesheet" href="./src/css/main.css">
-        <link rel="stylesheet" href="./src/css/un-helper-bot.css">
+        <div>
+<?php
+            $cssDir = './src/css';
+            $indent = '            ';
+            $files  = array_values(array_filter(array_diff(scandir($cssDir), ['.', '..']),fn($f) => is_file("$cssDir/$f") && str_ends_with(strtolower($f), '.css')));
+            $lines = array_map(fn($f) => $indent . '<link rel="stylesheet" href="'. htmlspecialchars("$cssDir/$f", ENT_QUOTES) . '">',$files);
+            if ($lines) {
+                echo implode("\n", $lines) . "\n";
+            }?>
+        </div>
         <script src="./src/js/head.js"></script>
         <script src="./src/js/functions.js"></script>
         <script defer src="./src/js/screen-saver.js"></script>
@@ -16,11 +24,11 @@
         <link rel="icon" type="image/x-icon" href="./src/images/VeilGuard-Shield.png">
     </head>
     <body>
-        <?php include_once(__DIR__ ."/src/php/un-helper-bot.php");?>
+<?php include_once(__DIR__ ."/src/php/un-helper-bot.php");?>
+
         <div id="page">
-            <?php 
-            include_once(__DIR__ . "/src/php/header.php");
-            ?>
+<?php include_once(__DIR__ . "/src/php/header.php");?>
+
             <main>
                 <section id="home" class="segment">
                     <div style="padding-top: 15vh; padding-bottom: 15vh;">
@@ -49,24 +57,25 @@
                         </div>
                     </div>
                     <div>
-                        <?php
-                        $projectsJsonFile = __DIR__ . "/src/json/projects.json";
-                        $projects = json_decode(file_get_contents($projectsJsonFile), true);
-                        $featuredKey = array_rand($projects, 1);
-                        $featuredProject = $projects[$featuredKey];
-                        ?>
+<?php
+$projectsJsonFile = __DIR__ . "/src/json/projects.json";
+$projects = json_decode(file_get_contents($projectsJsonFile), true);
+$featuredKey = array_rand($projects, 1);
+$featuredProject = $projects[$featuredKey];
+?>
                         <div style="width:60vw; margin:0 auto">
                             <h2 style="padding-bottom:1vh;">Featured Project</h2>
                             <article class="project nav-btn" data-target="projects">
                                 <h3 class="project-title"><?= htmlspecialchars($featuredProject['title'] ?? '') ?></h3>
                                 <p class="project-desc"><?= htmlspecialchars($featuredProject['description'] ?? '') ?></p>
                                 <?php displayTags($featuredProject['tags'] ?? []); ?>
+                                
                             </article>
                         </div>
                     </div>
                 </section>
                 <section id="contact" class="segment">
-    hello
+                    hello
                 </section>
                 <section id="projects" class="segment projects">
                     <div style="padding:2.5vh;">
@@ -92,15 +101,11 @@
                 <section id="qualifications" class="segment">
                     <div style="padding:2.5vh;">
                         <h2 style="padding-bottom:2vh;">Qualifications</h2>
-                        <?php
-                        // Re-encoded (not echoed raw) so the JSON is validated and
-                        // can't break out of the <script> tag.
-                        $qualificationsJsonFile = __DIR__ . "/src/json/qualifications.json";
-                        $qualifications = json_decode(file_get_contents($qualificationsJsonFile), true);
-                        ?>
-                        <script type="application/json" id="qualifications-data"><?=
-                            json_encode($qualifications, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE)
-                        ?></script>
+<?php
+$qualificationsJsonFile = __DIR__ . "/src/json/qualifications.json";
+$qualifications = json_decode(file_get_contents($qualificationsJsonFile), true);
+?>
+                        <script type="application/json" id="qualifications-data"><?= json_encode($qualifications)?></script>
                         <div class="qg" data-qualifications-graph data-source="qualifications-data"></div>
                     </div>
                 </section>
@@ -128,7 +133,8 @@
                     </div>
                 </section>
             </main>
-            <?php include_once(__DIR__ . "/src/php/footer.php");?>
+<?php include_once(__DIR__ . "/src/php/footer.php");?>
+
         </div>
         <canvas id="screensaver" aria-hidden="true"></canvas>
     </body>
@@ -138,7 +144,6 @@
 TODO: 
 - create a home section (Done i think)
 - create a contact section that lists methods to contact (and think of a way to contact the host pc directly)
-- create a qualification section listing my qualifications
 - add other sections that may be nice to have
 - make the search bar actually useful (partial)
 - make the project cards buttons and that link to seperate pages or expand to tell/show more about the project

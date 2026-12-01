@@ -24,7 +24,6 @@ function initCarousel(carousel) {
     let timer = null;
     const AUTOPLAY_MS = 6000;
 
-    // Build dots
     slides.forEach((_, i) => {
         const dot = document.createElement('button');
         dot.type = 'button';
@@ -67,7 +66,6 @@ function initCarousel(carousel) {
     carousel.addEventListener('focusin',   stopAutoplay);
     carousel.addEventListener('focusout',  startAutoplay);
 
-    // Pause when tab is hidden (saves CPU)
     document.addEventListener('visibilitychange', () => {
         document.hidden ? stopAutoplay() : startAutoplay();
     });
